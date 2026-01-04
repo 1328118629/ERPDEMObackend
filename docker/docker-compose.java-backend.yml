@@ -1,0 +1,25 @@
+services:
+  java_backend:
+    image: maven:3.9-eclipse-temurin-21
+    working_dir: /app
+    volumes:
+      - ../backend-java:/app
+    environment:
+      PORT: 4000
+      # Connect to the existing Postgres container over the Docker network.
+      SPRING_DATASOURCE_URL: jdbc:postgresql://erp-demo-postgres:5432/erpdemo
+      SPRING_DATASOURCE_USERNAME: erpuser
+      SPRING_DATASOURCE_PASSWORD: erppassword
+      APP_CORS_ORIGINS: http://localhost:5173
+    ports:
+      - "4000:4000"
+    networks:
+      - docker_erp-network
+    command: >
+      bash -lc "mvn -DskipTests spring-boot:run"
+
+networks:
+  docker_erp-network:
+    external: true
+
+

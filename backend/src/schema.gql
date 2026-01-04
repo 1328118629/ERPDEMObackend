@@ -1,0 +1,81 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+input CreateFinancialTransactionInput {
+  amount: Float!
+  description: String!
+  orderId: String
+  type: String!
+}
+
+input CreateInventoryItemInput {
+  category: String
+  description: String
+  name: String!
+  quantity: Float!
+  sku: String!
+  unitPrice: Float!
+  warehouseId: String
+}
+
+input CreateOrderInput {
+  customerId: String
+  orderNumber: String!
+  totalAmount: Float!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type FinancialTransaction {
+  amount: Float!
+  createdAt: DateTime!
+  date: DateTime!
+  description: String!
+  id: ID!
+  orderId: String
+  type: String!
+}
+
+type InventoryItem {
+  category: String
+  createdAt: DateTime!
+  description: String
+  id: ID!
+  name: String!
+  quantity: Float!
+  sku: String!
+  unitPrice: Float!
+  updatedAt: DateTime!
+  warehouseId: String
+}
+
+type Mutation {
+  cancelOrder(id: ID!): OrderModel!
+  confirmOrder(id: ID!): OrderModel!
+  createFinancialTransaction(input: CreateFinancialTransactionInput!): FinancialTransaction!
+  createInventoryItem(input: CreateInventoryItemInput!): InventoryItem!
+  createOrder(input: CreateOrderInput!): OrderModel!
+  deleteOrder(id: ID!): Boolean!
+}
+
+type OrderModel {
+  createdAt: DateTime!
+  customerId: String
+  id: ID!
+  orderNumber: String!
+  status: String!
+  totalAmount: Float!
+  updatedAt: DateTime!
+}
+
+type Query {
+  financialTransaction(id: String!): FinancialTransaction!
+  financialTransactions: [FinancialTransaction!]!
+  inventoryItem(id: String!): InventoryItem!
+  inventoryItems: [InventoryItem!]!
+  orders: [OrderModel!]!
+}

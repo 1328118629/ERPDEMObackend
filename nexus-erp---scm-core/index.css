@@ -1,0 +1,33 @@
+/* This file exists because index.html references /index.css.
+   Without it, Vite's SPA fallback serves HTML and the browser rejects it as CSS. */
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  /* Visual system (pragmatic):
+     - Background: deep-ish blue gray
+     - Primary: single indigo-blue
+     - Exceptions: restrained amber/rose
+     - Typography: Inter / Source Sans / Source Han Sans with tabular numbers
+  */
+  background: #eef2f7;
+  color: #0f172a;
+  font-family: Inter, "Source Sans 3", "Source Sans Pro", "Noto Sans SC", "Source Han Sans SC", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+#root {
+  min-height: 100%;
+}
+
+
+
+
+
+
+
+

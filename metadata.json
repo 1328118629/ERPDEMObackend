@@ -1,0 +1,7 @@
+{
+  "name": "Nexus ERP - SCM Core",
+  "description": "A modern, modular Supply Chain Management ERP system built with Domain-Driven Design principles and a hot-pluggable architecture.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

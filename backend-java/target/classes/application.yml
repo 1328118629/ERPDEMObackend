@@ -1,0 +1,22 @@
+server:
+  port: ${PORT:4000}
+
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/erpdemo}
+    username: ${SPRING_DATASOURCE_USERNAME:erpuser}
+    password: ${SPRING_DATASOURCE_PASSWORD:erppassword}
+  flyway:
+    enabled: true
+    # Default to running migrations on new DBs. If you point at an existing schema,
+    # you can enable baselining via env var to avoid applying historical migrations.
+    baseline-on-migrate: ${SPRING_FLYWAY_BASELINE_ON_MIGRATE:false}
+    locations: classpath:db/migration
+
+app:
+  cors:
+    origins: ${APP_CORS_ORIGINS:http://localhost:5173}
+
+
+
+
